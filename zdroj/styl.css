@@ -7,8 +7,8 @@
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(pisma/alegreya-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
 @font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(pisma/alegreya-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2212}
 
-/* Barvy vycházejí z původního webu: šeříková #e6c5e8 a fialová #7c009b */
-:root{color-scheme:light;--serik:#e6c5e8;--serik-svetla:#f8eff9;--fialova:#7c009b;--inkoust:#2a1030;--text:#4a3550;--linka:#dcc3de}
+/* Pastelová paleta odvozená z původní šeříkové #e6c5e8 */
+:root{color-scheme:light;--serik:#f4e8f5;--serik-svetla:#fcf7fb;--ruzova:#fbeef0;--fialova:#7f5593;--inkoust:#4d3a58;--text:#5f5167;--linka:#eadcec}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--text);font:400 1.1875rem/1.55 "Alegreya Sans","Gill Sans",Calibri,sans-serif;overflow-x:clip}
@@ -55,12 +55,12 @@ header nav a[aria-current]{color:var(--fialova);font-weight:700}
 .dva{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(32px,6vw,96px);align-items:start}
 .dva.obr{align-items:center}.dva img{width:100%;border-radius:6px}
 .dva h2+*{margin-top:22px}
-.tmavy{background:var(--inkoust);color:#ecdcee}.tmavy h2,.tmavy strong{color:#fff}.tmavy a{color:var(--serik)}
-.potize{columns:2;column-gap:44px;list-style:none;padding:0;margin:0;font:500 1.4rem/1.25 Alegreya,Georgia,serif;color:#fff}
-.potize li{break-inside:avoid;margin:0;padding:12px 0;border-bottom:1px solid #65476b}
+.ruzova{background:var(--ruzova)}
+.potize{columns:2;column-gap:44px;list-style:none;padding:0;margin:0;font:500 1.4rem/1.25 Alegreya,Georgia,serif;color:var(--inkoust)}
+.potize li{break-inside:avoid;margin:0;padding:12px 0;border-bottom:1px solid #ecd3d9}
 
 .organizace{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.organizace li{margin:0;border-top:2px solid var(--inkoust);padding-top:14px;line-height:1.35}
+.organizace li{margin:0;border-top:2px solid #d9bfde;padding-top:14px;line-height:1.35}
 .organizace b{display:block;font:500 1.7rem/1.15 Alegreya,Georgia,serif;color:var(--inkoust);margin-bottom:6px}
 
 blockquote{margin:0}
@@ -92,8 +92,8 @@ details[open] summary::after{content:"–"}
 .cenik td:last-child{text-align:right;white-space:nowrap;padding-left:20px;color:var(--inkoust);font-weight:700;font-variant-numeric:lining-nums tabular-nums}
 .cenik strong{display:block}
 .kurzy{list-style:none;padding:0}.kurzy li{display:grid;grid-template-columns:4.5em 1fr;padding:9px 0;margin:0;border-bottom:1px solid var(--linka)}
-footer{background:var(--inkoust);color:#ecdcee;padding:36px max(5vw,20px,calc((100vw - 1200px)/2));font-size:1.05rem}
-footer a{color:var(--serik)}footer p{margin:0}
+footer{background:#eadbed;color:var(--inkoust);padding:36px max(5vw,20px,calc((100vw - 1200px)/2));font-size:1.05rem}
+footer a{color:var(--inkoust)}footer p{margin:0}
 footer{display:flex;flex-wrap:wrap;gap:14px 48px;justify-content:space-between}
 
 @media(max-width:820px){

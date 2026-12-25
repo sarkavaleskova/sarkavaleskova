@@ -142,7 +142,7 @@ STRANKY = {
 <article>{img("satky-na-noseni-deti", (480, 640), 1.25, "Složené šátky na nošení dětí", "(max-width:820px) 90vw, 370px")}
 <h3><a href="@/{KURZ}">Předporodní kurz a šátkování</a></h3><p>Na kojení se připravíme ještě před porodem, u vás, u mě nebo online. Součástí osobního kurzu je i vázání šátku.</p><p class="cena">Kurz od 1 000 Kč</p></article>
 </div></section>
-<section class="pas tmavy"><div class="dva"><div><h2>S čím mi maminky nejčastěji volají</h2><p>Sama jsem měla s kojením starších synů potíže. Proto vím, jak moc záleží na tom, aby někdo přijel včas a v klidu poslouchal.</p><p><a href="@/{KOJENI}">Jak návštěva probíhá</a></p></div>
+<section class="pas ruzova"><div class="dva"><div><h2>S čím mi maminky nejčastěji volají</h2><p>Sama jsem měla s kojením starších synů potíže. Proto vím, jak moc záleží na tom, aby někdo přijel včas a v klidu poslouchal.</p><p><a href="@/{KOJENI}">Jak návštěva probíhá</a></p></div>
 <ul class="potize"><li>Kojení bolí, mám ragády</li><li>Miminko se nechce přisát</li><li>Bojím se, že mám málo mléka</li><li>Chci odložit kloboučky</li><li>Miminko prso odmítá</li><li>Z porodnice máme dokrm</li><li>Mám zánět prsu</li><li>Chci kojit dlouhodobě</li></ul></div></section>
 <section class="pas"><h2>Co říkají maminky</h2><div class="hlasy">
 {hlas(1, konec="Přišla jste za pět minut dvanáct… Díky vašim radám a péči jsem ale vydržela a vyplatilo se!")}
@@ -263,7 +263,7 @@ def stranka(cesta, s):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e6c5e8">
+<meta name="theme-color" content="#f4e8f5">
 <link rel="icon" href="@/obrazky/ikona.png" type="image/png">
 <link rel="apple-touch-icon" href="@/obrazky/ikona.png">
 <link rel="preload" href="@/pisma/alegreya-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
