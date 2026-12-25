@@ -29,9 +29,16 @@
 <nav aria-label="Hlavní menu"><ul><li><a href="../nabizim/laktacni-poradenstvi/">Kojení</a></li><li><a href="../nabizim/vyuziti-placenty/">Placenta</a></li><li><a href="../kurzy/predporodni-priprava-na-kojeni/">Předporodní kurz</a></li><li><a href="../cenik/">Ceník</a></li><li><a href="../pribehy/">Příběhy</a></li><li><a href="../o-mne/">O mně</a></li><li><a href="../kontakt/" aria-current=page>Kontakt</a></li></ul></nav></header>
 <main id="obsah">
 <div class="pas zahlavi"><nav class="drobky" aria-label="Drobečková navigace"><a href="../">Úvod</a> / Kontakt</nav>
-<h1>Kontakt</h1><p class="uvod">Nejrychlejší je zavolat. Když to nezvednu, napište SMS a ozvu se vám.</p></div><section class="pas"><div class="dva"><div><h2>Zavolejte, nebo napište</h2><a class="telefon" href="tel:+420776791882">776 791 882</a><p><a href="sms:+420776791882">Napsat SMS</a><br><a href="mailto:info@sarkavaleskova.cz">info@sarkavaleskova.cz</a><br><a href="https://www.facebook.com/300227123436708" rel="noopener">Facebook</a></p><p>Šárka Valešková<br>Přezletice, Praha-východ</p></div>
-<div><h2>Kam dojíždím</h2><p>Po celé Praze a do Středočeského kraje směrem na:</p><ul><li>Neratovice</li><li>Zdiby</li><li>Přezletice a Jenštejn</li><li>Brandýs nad Labem</li><li>Úvaly</li></ul><p>Bydlíte jinde? Pomohu vám <a href="../cenik/">telefonicky nebo online</a>.</p>
-<div class="poznamka"><p><strong>Do zprávy napište,</strong> jak je miminko staré, co řešíte a kde bydlíte. Budu tak moct odpovědět rychleji.</p></div></div></div></section>
+<h1>Kontakt</h1><p class="uvod">Nejrychlejší je zavolat. Když to nezvednu, napište SMS a ozvu se vám.</p></div><section class="pas"><div class="dva"><div><h2>Zavolejte, nebo napište</h2><a class="telefon" href="tel:+420776791882">776 791 882</a><p><a href="sms:+420776791882">Napsat SMS</a><br><a href="#formular">Napsat přes formulář</a><br><a href="mailto:info@sarkavaleskova.cz">info@sarkavaleskova.cz</a><br><a href="https://www.facebook.com/300227123436708" rel="noopener">Facebook</a></p><p>Šárka Valešková<br>Přezletice, Praha-východ</p></div>
+<div><h2>Kam dojíždím</h2><p>Po celé Praze a do Středočeského kraje směrem na:</p><ul><li>Neratovice</li><li>Zdiby</li><li>Přezletice a Jenštejn</li><li>Brandýs nad Labem</li><li>Úvaly</li></ul><p>Bydlíte jinde? Pomohu vám <a href="../cenik/">telefonicky nebo online</a>.</p></div></div></section><section class="pas svetla" id="formular"><div class="dva"><div><h2>Napište mi přes formulář</h2><p>Stačí pár vět: jak je miminko staré, co řešíte a kde bydlíte.</p></div>
+<form><p class="poznamka" id="ukazka"><strong>Ukázka:</strong> na zkušebním webu se z formuláře nic neodesílá. Opravdovou zprávu prosím pošlete e-mailem nebo zavolejte.</p>
+<label for="jmeno">Jméno a příjmení</label><input id="jmeno" name="jmeno" autocomplete="name" required>
+<label for="telefon">Telefon (nepovinné)</label><input id="telefon" name="telefon" type="tel" autocomplete="tel">
+<label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="zprava">Vaše zpráva</label><textarea id="zprava" name="zprava" rows="6" required></textarea>
+<button class="tlacitko" type="button" id="odeslat">Odeslat zprávu</button>
+<p id="vysledek" role="status"></p>
+<script>document.getElementById("odeslat").addEventListener("click",function(){if(this.form.reportValidity())document.getElementById("vysledek").textContent="Ukázka funguje, ale nic se neodeslalo. Na ostrém webu zpráva dorazí Šárce na e-mail."})</script></form></div></section>
 </main>
 <footer><p>Šárka Valešková, laktační poradkyně<br>Přezletice, Praha a okolí</p><p><a href="tel:+420776791882">776 791 882</a><br><a href="mailto:info@sarkavaleskova.cz">info@sarkavaleskova.cz</a></p><p><a href="https://www.facebook.com/300227123436708" rel="noopener">Facebook</a><br><a href="../cenik/">Ceník</a></p></footer>
 </body>

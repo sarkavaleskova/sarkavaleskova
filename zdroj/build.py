@@ -100,6 +100,24 @@ ORGANIZACE = """<ul class="organizace">
 <li><b>V bavlnce</b>Lektorka vázání dětí do šátku</li></ul>"""
 
 
+# Adresa skriptu, který na ostrém webu odešle formulář na e-mail. Dokud je prázdná, ostrá verze se nesestaví.
+FORMULAR_URL = ""
+if OSTRY and not FORMULAR_URL:
+    sys.exit("Nejdřív nastavte a vyzkoušejte FORMULAR_URL, jinak by se zprávy z formuláře neodesílaly.")
+
+UKAZKA = "" if OSTRY else '<p class="poznamka" id="ukazka"><strong>Ukázka:</strong> na zkušebním webu se z formuláře nic neodesílá. Opravdovou zprávu prosím pošlete e-mailem nebo zavolejte.</p>'
+TLACITKO = '<button class="tlacitko" type="submit">Odeslat zprávu</button>' if OSTRY else """<button class="tlacitko" type="button" id="odeslat">Odeslat zprávu</button>
+<p id="vysledek" role="status"></p>
+<script>document.getElementById("odeslat").addEventListener("click",function(){if(this.form.reportValidity())document.getElementById("vysledek").textContent="Ukázka funguje, ale nic se neodeslalo. Na ostrém webu zpráva dorazí Šárce na e-mail."})</script>"""
+FORMULAR = f"""<section class="pas svetla" id="formular"><div class="dva"><div><h2>Napište mi přes formulář</h2><p>Stačí pár vět: jak je miminko staré, co řešíte a kde bydlíte.</p></div>
+<form{f' method="post" action="{FORMULAR_URL}"' if OSTRY else ""}>{UKAZKA}
+<label for="jmeno">Jméno a příjmení</label><input id="jmeno" name="jmeno" autocomplete="name" required>
+<label for="telefon">Telefon (nepovinné)</label><input id="telefon" name="telefon" type="tel" autocomplete="tel">
+<label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="zprava">Vaše zpráva</label><textarea id="zprava" name="zprava" rows="6" required></textarea>
+{TLACITKO}</form></div></section>"""
+
+
 def radky(polozky):
     return '<table class="cenik"><tbody>' + "".join(f"<tr><td><strong>{n}</strong>{p}</td><td>{c}</td></tr>" for n, p, c in polozky) + "</tbody></table>"
 
@@ -112,7 +130,7 @@ def hlas(i, odst=0, konec=None):
 def vyzva(nadpis, text):
     return f"""<section class="pas serik"><div class="kontakt"><div><h2>{nadpis}</h2>
 <a class="telefon" href="tel:{TEL}">{TEL_H}</a>
-<p>{text}</p><p><a href="mailto:{MAIL}">{MAIL}</a></p></div>
+<p>{text}</p><p><a href="mailto:{MAIL}">{MAIL}</a><br><a href="@/kontakt/#formular">Napsat přes formulář</a></p></div>
 <img src="@/obrazky/logo.svg" width="768" height="1941" alt="" loading="lazy"></div></section>"""
 
 
@@ -229,9 +247,8 @@ f"""<section class="pas"><div class="dva"><div>{img("sarka-valeskova-noseni-v-sa
     nazev="Kontakt", titulek="Kontakt: laktační poradkyně Praha 9 a okolí | Šárka Valešková",
     popis="Šárka Valešková, laktační poradkyně, Přezletice u Prahy. Tel. 776 791 882, info@sarkavaleskova.cz. Dojíždím po celé Praze a okolí.",
     ld=[], telo=podstranka("Kontakt", "Kontakt", "Nejrychlejší je zavolat. Když to nezvednu, napište SMS a ozvu se vám.",
-f"""<section class="pas"><div class="dva"><div><h2>Zavolejte, nebo napište</h2><a class="telefon" href="tel:{TEL}">{TEL_H}</a><p><a href="sms:{TEL}">Napsat SMS</a><br><a href="mailto:{MAIL}">{MAIL}</a><br><a href="{FB}" rel="noopener">Facebook</a></p><p>Šárka Valešková<br>Přezletice, Praha-východ</p></div>
-<div><h2>Kam dojíždím</h2><p>Po celé Praze a do Středočeského kraje směrem na:</p><ul><li>Neratovice</li><li>Zdiby</li><li>Přezletice a Jenštejn</li><li>Brandýs nad Labem</li><li>Úvaly</li></ul><p>Bydlíte jinde? Pomohu vám <a href="@/cenik/">telefonicky nebo online</a>.</p>
-<div class="poznamka"><p><strong>Do zprávy napište,</strong> jak je miminko staré, co řešíte a kde bydlíte. Budu tak moct odpovědět rychleji.</p></div></div></div></section>""", None)),
+f"""<section class="pas"><div class="dva"><div><h2>Zavolejte, nebo napište</h2><a class="telefon" href="tel:{TEL}">{TEL_H}</a><p><a href="sms:{TEL}">Napsat SMS</a><br><a href="#formular">Napsat přes formulář</a><br><a href="mailto:{MAIL}">{MAIL}</a><br><a href="{FB}" rel="noopener">Facebook</a></p><p>Šárka Valešková<br>Přezletice, Praha-východ</p></div>
+<div><h2>Kam dojíždím</h2><p>Po celé Praze a do Středočeského kraje směrem na:</p><ul><li>Neratovice</li><li>Zdiby</li><li>Přezletice a Jenštejn</li><li>Brandýs nad Labem</li><li>Úvaly</li></ul><p>Bydlíte jinde? Pomohu vám <a href="@/cenik/">telefonicky nebo online</a>.</p></div></div></section>{FORMULAR}""", None)),
 }
 
 

@@ -81,6 +81,11 @@ details[open] summary::after{content:"–"}
 .kontakt img{height:clamp(300px,34vw,460px);width:auto}
 .telefon{display:inline-block;font:500 clamp(2.4rem,1.5rem + 4vw,4.2rem)/1.1 Alegreya,Georgia,serif;color:var(--fialova);text-decoration:none;white-space:nowrap;margin:.2em 0}
 
+form{display:grid;max-width:560px}form .poznamka{background:var(--ruzova);margin:0 0 22px;max-width:none}
+label{font-weight:700;color:var(--inkoust);margin-bottom:6px}
+input,textarea{font:inherit;color:var(--inkoust);background:#fff;border:1px solid #a68bb0;border-radius:6px;padding:11px 14px;margin-bottom:18px;width:100%}textarea{resize:vertical}
+button.tlacitko{font:inherit;font-weight:700;border:0;cursor:pointer;justify-self:start}#vysledek{margin:16px 0 0;color:var(--inkoust);font-weight:700}
+
 .zahlavi{background:var(--serik);padding-block:clamp(28px,4vw,56px) clamp(40px,5vw,72px)}
 .drobky{font-size:1rem;margin-bottom:20px}.drobky a{color:var(--inkoust)}
 .zahlavi .uvod{margin:22px 0 0;max-width:56ch}
